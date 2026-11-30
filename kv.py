@@ -8,7 +8,9 @@ class KeyValueStore:
         self.data[key] = value
 
     def get(self, key):
-        return self.data.get(key)
+        if key not in self.data:
+            raise KeyError(key)
+        return self.data[key]
 
     def delete(self, key):
         self.data.pop(key, None)
