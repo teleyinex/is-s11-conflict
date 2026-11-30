@@ -7,8 +7,8 @@ class KeyValueStore:
     def set(self, key, value):
         self.data[key] = value
 
-    def get(self, key):
-        return self.data.get(key)
+    def get(self, key, default=None):
+        return self.data.get(key, default)
 
     def delete(self, key):
         self.data.pop(key, None)
